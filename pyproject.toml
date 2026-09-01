@@ -1,0 +1,27 @@
+[project]
+name = "coastal_resilience_dagster"
+version = "0.1.0"
+description = "Coastal Resilience ETL Pipeline using Dagster"
+readme = "README.md"
+requires-python = ">=3.9,<3.14"
+dependencies = [
+    "dagster",
+]
+
+[project.optional-dependencies]
+dev = [
+    "dagster-webserver",
+    "pytest",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.dagster]
+module_name = "coastal_resilience_dagster.definitions"
+code_location_name = "coastal_resilience_dagster"
+
+[tool.setuptools.packages.find]
+include = ["coastal_resilience_dagster"]
+exclude = ["coastal_resilience_dagster_tests"]
