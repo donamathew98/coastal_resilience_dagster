@@ -1,6 +1,5 @@
 Coastal Resilience Analytics – Multi-Source Environmental ETL & Dashboard
 An Integrated Irish Coastal System Analysis using Tidal, Wave, and Weather Data (2022–2025)
-📌 Project Overview
 
 This project develops a complete end-to-end data engineering and analytics workflow that integrates three major environmental datasets relevant to Ireland’s coastal system:
 
@@ -64,7 +63,7 @@ venv\Scripts\activate           # Windows
 3. Install Dependencies
 pip install -r requirements.txt
 
-🔐 4. Environment Variables
+4. Environment Variables
 
 Create a .env file in project root:
 
@@ -76,7 +75,7 @@ TIDAL_URL=https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork
 WAVE_URL=https://erddap.marine.ie/erddap/tabledap/IWaveBNetwork_spectral.csv
 WEATHER_URL=http://cli.fusio.net/cli/climate_data/webdata/hly532.csv
 
-🚀 5. Running the Dagster ETL Pipeline
+5. Running the Dagster ETL Pipeline
 Start Dagster UI
 dagster dev
 
@@ -99,7 +98,7 @@ Write clean tables (PostgreSQL)
 
 Build coastal_integrated table (hourly-aligned)
 
-📊 6. Running the Streamlit Dashboard
+6. Running the Streamlit Dashboard
 
 After pipeline execution completes:
 
@@ -126,7 +125,7 @@ Correlation Heatmap
 
 Tidal vs Wave Height Scatter
 
-🗄 7. Databases
+7. Databases
 MongoDB – Raw Data Layer
 
 tidal_raw
@@ -147,13 +146,13 @@ weather_clean
 
 coastal_integrated (final merged hourly table)
 
-🧪 8. Troubleshooting
+8. Troubleshooting
 Common Issues
 Issue	Cause	Fix
 weather_clean has no 'time' column	Weather cleaning not renaming date → time	Re-run pipeline after cleaning fix
 Streamlit error: missing column	Wrong integration timestamp	Refresh coastal_integrated table
 Mixed dtype warnings	Met Éireann CSV contains irregular fields	Cleaning ops use errors="coerce"
-📚 9. Dependencies
+9. Dependencies
 
 Key libraries:
 
@@ -171,8 +170,7 @@ python-dotenv – environment handling
 
 All dependencies are included in requirements.txt.
 
-🎯 10. Project Scope
-✔ Completed
+10. Project Scope
 
 Multi-dataset ETL pipeline (tide, wave, weather)
 
@@ -184,7 +182,7 @@ Interactive dashboard with correlation + rolling trends
 
 Fully reproducible job-ops architecture
 
-✖ Not Included (but possible future extensions)
+Possible future extensions :
 
 Flood-risk modelling
 
